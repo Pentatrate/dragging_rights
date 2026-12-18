@@ -1,0 +1,16 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# 0 duration placing ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+Event.property(event, 'decimal', 'duration', 'How many beats the hold lasts',
+	{ step = cs:getBeatStep(), default = 1, min = 0 })'''
+payload = '''Event.property(event,'decimal', 'duration', 'How many beats the hold lasts', {step = cs:getBeatStep(), default = mods.dragging_rights.config.placeNoDuration and 0 or 1,min = 0})'''
+position = "at"
+target = "obj/Event.lua"
+times = 1

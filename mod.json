@@ -1,9 +1,9 @@
 {
-	"id": "editor_snaps",
-	"name": "Editor Snaps",
+	"id": "dragging_rights",
+	"name": "Dragging Rights",
 	"version": "1.0.0",
 	"author": "Pentatrate",
-	"description": "Save snaps between sessions or set their default and cycleable values.",
+	"description": "Improves selecting and dragging experience for holds and bounces.",
 	"config": {},
 	"depends": {
 		"utilitools": ">=1.3.28"

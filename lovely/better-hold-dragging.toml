@@ -1,0 +1,65 @@
+[manifest]
+dump_lua = true
+priority = 1 # runs after bounce-dragging.toml
+version = "1.0.0"
+
+# Hold start dragging ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.cmd:executeNew(cmd.ModifyKeys,self.selectedEvent,{time = self.cursorBeat, angle = angle})'''
+payload = '''
+local isHold = Event.info[self.selectedEvent.type].hold
+if isHold and mods.dragging_rights.config.betterHoldDragging and mods.dragging_rights.config.holdSwapping and self.cursorBeat > self.selectedEvent.time + self.selectedEvent.duration then
+	self.holdEndSelected = true
+	angle = helpers.closestAngle(self.cursorAngle, self.selectedEvent.angle or 0)
+	self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, {
+		angle = self.selectedEvent.angle2, angle2 = angle,
+		time = self.selectedEvent.time + self.selectedEvent.duration,
+		duration = self.cursorBeat - self.selectedEvent.time - self.selectedEvent.duration
+	})
+else
+	local time = isHold and mods.dragging_rights.config.betterHoldDragging and math.min(self.cursorBeat, self.selectedEvent.time + self.selectedEvent.duration) or self.cursorBeat
+	self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, {
+		time = time, angle = angle,
+		duration = isHold and mods.dragging_rights.config.betterHoldDragging and self.selectedEvent.duration - (time - self.selectedEvent.time) or nil
+	})
+end
+'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
+
+# Hold end dragging ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+self.cmd:executeNew(cmd.ModifyKeys,self.selectedEvent,{
+	angle2 = angle,
+	duration = math.max(
+	self.selectedEvent.duration + (self.cursorBeat - (self.selectedEvent.time + self.selectedEvent.duration)),
+	0
+)
+}
+)
+'''
+payload = '''
+if mods.dragging_rights.config.betterHoldDragging and mods.dragging_rights.config.holdSwapping and self.cursorBeat < self.selectedEvent.time then
+	self.holdEndSelected = false
+	angle = helpers.closestAngle(self.cursorAngle, self.selectedEvent.angle2 or 0)
+	self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, {
+		angle = angle, angle2 = self.selectedEvent.angle,
+		time = self.cursorBeat,
+		duration = self.selectedEvent.time - self.cursorBeat
+	})
+else
+	self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, {
+		angle2 = angle,
+		duration = math.max(self.selectedEvent.duration + (self.cursorBeat - (self.selectedEvent.time + self.selectedEvent.duration)), 0)
+	})
+end
+'''
+position = "at"
+target = "states/Editor.lua"
+times = 1

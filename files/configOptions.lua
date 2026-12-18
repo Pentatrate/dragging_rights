@@ -11,74 +11,46 @@ return {
 		default = "long"
 	},
 
-	saveAngleBeatSnap = {
+	placeNoDuration = {
 		type = "bool",
-		name = "Save Angle/Beat Snap",
-		tooltips = { short = "Save angle/beat snap between editor sessions" },
+		name = "No Duration Placing",
+		tooltips = { short = "The default hold has 0 duration instead of 1" },
+		default = false,
+		off = false
+	},
+	betterHoldDragging = {
+		type = "bool",
+		name = "Hold Dragging",
+		tooltips = { short = "Leaves the other hold end static when dragging" },
 		default = true,
 		off = false
 	},
-	angleDefault = {
-		type = "int",
-		name = "Angle Snap",
-		tooltips = { long = "Default index for the angle snap list\nStarts from 1 which is the first entry of the list till the length of the list\nDefaults to the custom angle snap if invalid", short = "Default index for the angle snap list" },
-		default = 3,
-		off = 3
+	holdSwapping = {
+		type = "bool",
+		name = "Hold Swapping",
+		tooltips = { short = "Swaps hold start and end when dragging too far" },
+		default = true,
+		off = false
 	},
-	customAngleDefault = {
-		type = "int",
-		name = "Custom Angle",
-		tooltips = { short = "Default custom angle snap" },
-		default = 32,
-		off = 32
+	overlappingDeleteFix = {
+		type = "bool",
+		name = "Overlapping Delete Fix",
+		tooltips = { short = "Fixes a bug where you will select overlapping events instead of deleting them" },
+		default = true,
+		off = false
 	},
-	beatDefault = {
-		type = "int",
-		name = "Beat Snap",
-		tooltips = { long = "Default index for the beat snap list\nStarts from 1 which is the first entry of the list till the length of the list\nDefaults to the custom beat snap if invalid", short = "Default index for the beat snap list" },
-		default = 2,
-		off = 2
+	bounceDragging = {
+		type = "bool",
+		name = "Bounce Dragging",
+		tooltips = { short = "Drag bounces like holds" },
+		default = true,
+		off = false
 	},
-	customBeatDefault = {
-		type = "int",
-		name = "Custom Beat",
-		tooltips = { short = "Default custom beat snap" },
-		default = 16,
-		off = 16
-	},
-	angleSnapValues = {
-		type = "list",
-		name = "Angle List",
-		tooltips = { short = "Cycle between these angle snap values" },
-		default = { 8, 12, 16, 24, 32 },
-		off = { 8, 12, 16, 24, 32 }
-	},
-	beatSnapValues = {
-		type = "list",
-		name = "Beat List",
-		tooltips = { short = "Cycle between these beat snap values" },
-		default = { 1, 2, 3, 4, 6, 8, 12, 16 },
-		off = { 1, 2, 3, 4, 6, 8, 12, 16 }
-	},
-
-	angleSnap = {
-		type = "hidden",
-		name = "[internal] angleSnap",
-		default = 3
-	},
-	customAngleSnap = {
-		type = "hidden",
-		name = "[internal] customAngleSnap",
-		default = 32
-	},
-	beatSnap = {
-		type = "hidden",
-		name = "[internal] beatSnap",
-		default = 2
-	},
-	customBeatSnap = {
-		type = "hidden",
-		name = "[internal] customBeatSnap",
-		default = 16
+	bounceDoubleClick = {
+		type = "bool",
+		name = "Bounce Amount Dragging",
+		tooltips = { short = "Double click to adjust bounce amount through dragging" },
+		default = true,
+		off = false
 	}
 }
