@@ -1,7 +1,7 @@
 {
 	"id": "dragging_rights",
 	"name": "Dragging Rights",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"author": "Pentatrate",
 	"description": "Improves selecting and dragging experience for holds and bounces.",
 	"config": {},

@@ -99,7 +99,11 @@ if mods.dragging_rights.config.bounceDragging and self.bounceSelected then
 		local timeDiff = self.cursorBeat - (self.selectedEvent.time + (self.selectedEvent.delay or 1) * self.bounceSelected)
 		if math.abs(timeDiff) >= (self.selectedEvent.delay or 1) then
 			local bounceDiff = math.floor(timeDiff / (self.selectedEvent.delay or 1))
-			self.selectedEvent.bounces = math.max(self.selectedEvent.bounces + bounceDiff, 1)
+
+			local changes = {}
+			changes.bounces = math.max(self.selectedEvent.bounces + bounceDiff, 1)
+			self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, changes)
+
 			self.bounceSelected = math.max(self.bounceSelected + bounceDiff, 1)
 			self.bounceSelectAccumulation = 0
 		end
@@ -107,8 +111,12 @@ if mods.dragging_rights.config.bounceDragging and self.bounceSelected then
 		-- see next comment on what this does. - bliv - Penta
 		angle = helpers.closestAngle(angle, self.selectedEvent.angle + (self.selectedEvent.rotation or 0) * self.bounceSelected)
 
-		self.selectedEvent.rotation = (angle - self.selectedEvent.angle) / self.bounceSelected
-		self.selectedEvent.delay = math.max(self.selectedEvent.delay + (self.cursorBeat - (self.selectedEvent.time + (self.selectedEvent.delay or 1) * self.bounceSelected)) / self.bounceSelected, 0)
+		local changes = {}
+		changes.rotation = (angle - self.selectedEvent.angle) / self.bounceSelected
+		changes.delay = math.max(self.selectedEvent.delay + (self.cursorBeat - (self.selectedEvent.time + (self.selectedEvent.delay or 1) * self.bounceSelected)) / self.bounceSelected, 0)
+		if changes.rotation == self.selectedEvent.rotation then changes.rotation = nil end
+		if changes.delay == self.selectedEvent.delay then changes.delay = nil end
+		if changes.rotation or changes.delay then self.cmd:executeNew(cmd.ModifyKeys, self.selectedEvent, changes) end
 	end
 elseif not self.holdEndSelected then'''
 position = "at"
